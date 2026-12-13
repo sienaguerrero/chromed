@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chromed: a chrome logo maker</title>
+<meta name="description" content="Type a name, get it in Y2K chrome, and copy the HTML and CSS.">
+<meta property="og:title" content="chromed">
+<meta property="og:description" content="Type a name, get it in Y2K chrome, and copy the HTML and CSS.">
+<meta property="og:url" content="https://chromed.siena.codes/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://chromed.siena.codes/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="y2k.css">
+<link rel="stylesheet" href="style.css">
+<style id="logo-css"></style>
+<script type="module" src="js/start.js"></script>
+</head>
+<body class="y2k-sky">
+<a class="y2k-skip" href="#maker">Skip to the maker</a>
+<main class="page" id="maker">
+  <div class="y2k-window">
+    <div class="y2k-titlebar"><span class="y2k-titlebar-title">chromed.siena.codes</span><span class="y2k-winbtns" aria-hidden="true"><span class="y2k-winbtn">_</span><span class="y2k-winbtn">&#9633;</span><span class="y2k-winbtn">&times;</span></span></div>
+    <div class="y2k-masthead">
+      <h1 class="y2k-wordmark">chromed</h1>
+      <p class="y2k-tagline">Type a name, get it in chrome, copy the code.</p>
+    </div>
+    <noscript><p class="y2k-msg y2k-msg-bad">The maker needs JavaScript to write your code.</p></noscript>
+    <p class="y2k-msg y2k-msg-bad" id="broken" role="alert" hidden>The maker didn&rsquo;t load. Reload the page to try again.</p>
+    <div class="maker">
+      <form class="controls" id="controls" autocomplete="off">
+        <div>
+          <label class="y2k-label" for="text">Your text</label>
+          <input class="y2k-input" id="text" name="text" maxlength="40" value="chromed" spellcheck="false">
+        </div>
+        <fieldset class="y2k-radios"><legend>Color</legend><span class="choices" data-choices="color"></span></fieldset>
+        <fieldset class="y2k-radios"><legend>Shine</legend><span class="choices" data-choices="shine"></span></fieldset>
+        <label class="y2k-check" id="keep-row"><input type="checkbox" name="keep"> Keep shining</label>
+        <p class="y2k-hint" id="keep-note">Off, the shine crosses twice and stops, then plays again on hover.</p>
+        <fieldset class="y2k-radios"><legend>Size</legend><span class="choices" data-choices="size"></span></fieldset>
+      </form>
+      <section class="preview" aria-labelledby="preview-title">
+        <h2 class="y2k-bar" id="preview-title"><span class="y2k-bar-title">Preview</span></h2>
+        <div class="stage stage-light"><span class="chrome-logo"></span></div>
+        <div class="stage stage-sky" aria-hidden="true"><span class="chrome-logo"></span></div>
+        <div class="keys">
+          <button type="button" class="y2k-btn" id="play">Play the shine</button>
+          <button type="button" class="y2k-btn" id="pause" aria-pressed="false">Pause</button>
+          <span class="y2k-hint" id="still" hidden>Your device asks for less motion, so the shine waits for the button.</span>
+        </div>
+      </section>
+      <section class="code" aria-labelledby="html-title">
+        <h2 class="y2k-bar" id="html-title"><span class="y2k-bar-title">1. Your HTML</span></h2>
+        <textarea class="y2k-textarea" id="html" rows="2" readonly spellcheck="false" aria-labelledby="html-title"></textarea>
+        <div class="keys"><button type="button" class="y2k-btn y2k-btn-primary" data-copy="html">Copy HTML</button><span class="y2k-hint" role="status"></span></div>
+        <p class="y2k-hint">Put this where the logo goes.</p>
+      </section>
+      <section class="code" aria-labelledby="css-title">
+        <h2 class="y2k-bar" id="css-title"><span class="y2k-bar-title">2. Your CSS</span></h2>
+        <textarea class="y2k-textarea" id="css" rows="14" readonly spellcheck="false" aria-labelledby="css-title"></textarea>
+        <div class="keys"><button type="button" class="y2k-btn y2k-btn-primary" data-copy="css">Copy CSS</button><span class="y2k-hint" role="status"></span></div>
+        <p class="y2k-hint">Put this in your stylesheet. The letters are Arial Black. Phones without it use their own bold font.</p>
+      </section>
+    </div>
+    <div class="y2k-footer"><span>Nothing you type leaves this page.</span><a href="https://siena.codes">siena.codes</a></div>
+  </div>
+</main>
+</body>
+</html>
