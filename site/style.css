@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.page { max-width: 980px; margin: 16px auto; padding: 0 12px; }
+.maker { display: grid; gap: 16px; padding: 14px; grid-template-columns: minmax(0, 1fr); }
+.controls { display: grid; gap: 12px; align-content: start; justify-items: start; }
+.controls > div { width: 100%; }
+.controls .y2k-input { width: 100%; font-size: 16px; }
+.controls .y2k-hint { margin: -8px 0 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 4px; }
+.preview, .code { min-width: 0; border: 1px solid var(--silver-lo); }
+.preview h2, .code h2 { margin: 0; }
+.stage { display: grid; align-items: center; min-height: 130px; padding: 16px; overflow-x: auto; overflow-wrap: anywhere; }
+.stage-light { background: linear-gradient(180deg, var(--white), var(--foam)); }
+.stage-sky { background: var(--cyan); border-top: 1px solid var(--silver-lo); }
+.stage .chrome-logo { justify-self: start; }
+.is-paused .chrome-logo { animation-play-state: paused; }
+.keys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border-top: 1px solid var(--silver); }
+.keys .y2k-hint { margin: 0; }
+.code .y2k-textarea { display: block; width: calc(100% - 20px); margin: 10px; font: 12px/1.5 var(--y2k-font-mono); resize: vertical; }
+.code > .y2k-hint { margin: 0; padding: 0 10px 10px; }
+#keep-row:has(:disabled) { opacity: .6; }
+@media (min-width: 760px) {
+  .maker { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .code { grid-column: 1 / -1; }
+}
