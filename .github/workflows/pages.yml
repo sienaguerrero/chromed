@@ -1,0 +1,48 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: y2k
+        run: echo "tag=$(cut -d' ' -f1 y2k-ui.lock)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: sienaguerrero/y2k-ui
+          ref: refs/tags/${{ steps.y2k.outputs.tag }}
+          ssh-key: ${{ secrets.Y2K_UI_DEPLOY_KEY }}
+          path: .y2k-ui
+          persist-credentials: false
+      - run: script/fetch-y2k
+        env:
+          Y2K_UI_DIR: .y2k-ui
+      - run: node --test test/snippet.test.mjs
+      - run: mkdir _site && cp -R site/. _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
