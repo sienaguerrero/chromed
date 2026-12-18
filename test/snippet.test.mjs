@@ -16,11 +16,12 @@ test("every snippet stands alone, with no variables, library names or missing va
   for (const choice of every) assert.doesNotMatch(buildCss(choice, library), /var\(|y2k|undefined|null/, JSON.stringify(choice));
 });
 
-test("the ice logo takes its colors and narrow stripe from the library", () => {
+test("the ice logo keeps its own colors and letters, and takes its narrow stripe from the library", () => {
   const css = buildCss({ color: "ice", shine: "narrow", size: "medium", keep: false }, library);
-  assert.ok(css.includes(library.chrome));
+  assert.ok(css.includes("linear-gradient(180deg, #0a86a8 0%, #d2f5fb 36%, #ffffff 47%, #05506e 50%, #097394 64%, #5fd8ee 88%, #ffffff 100%)"));
+  assert.ok(css.includes("-webkit-text-stroke: 1px #05506e;"));
+  assert.ok(css.includes(`"Arial Black", "Trebuchet MS", Impact, sans-serif;`));
   assert.ok(css.includes(library.stripe));
-  assert.match(library.chrome, /^linear-gradient\(180deg, #0a86a8 0%/);
 });
 
 test("every shine turns off for readers who asked for less motion", () => {
