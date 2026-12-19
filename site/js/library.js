@@ -20,10 +20,7 @@ export const readLibrary = (stylesheet) => {
   const wordmark = block(css, ".y2k-wordmark");
   const shine = block(css, ".y2k-wordmark.y2k-wordmark-shine");
   return {
-    font: resolve("var(--y2k-font-display)"),
     spacing: resolve(wordmark["letter-spacing"]),
-    chrome: resolve(wordmark["--wordmark-chrome"]),
-    stroke: resolve(wordmark["-webkit-text-stroke"]),
     stripe: resolve(shine["background-image"]?.replace(", var(--wordmark-chrome)", "")),
   };
 };
