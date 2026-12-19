@@ -1,4 +1,4 @@
-import { COLORS, SHINES, SIZES, SWEEP } from "./styles.js";
+import { COLORS, FONT, SHINES, SIZES, SWEEP } from "./styles.js";
 
 const LINE = 1.24;
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -6,7 +6,7 @@ const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&
 export const buildHtml = (text) => `<span class="chrome-logo">${text.replace(/[&<>"']/g, (mark) => ESCAPES[mark])}</span>`;
 
 export const buildCss = ({ color, shine, size, keep }, library) => {
-  const { chrome, stroke } = { ...library, ...COLORS[color] };
+  const { chrome, stroke } = COLORS[color];
   const { timing, stripe = library.stripe } = SHINES[shine];
   const shines = shine !== "none";
   const times = keep ? "infinite" : SWEEP.times;
@@ -17,7 +17,7 @@ export const buildCss = ({ color, shine, size, keep }, library) => {
     ...(shines && keep ? ["/* This never stops by itself. Give your readers a way to pause it. */"] : []),
     ".chrome-logo {",
     "  display: inline-block;",
-    `  font: 900 ${SIZES[size].px}px/${LINE} ${library.font};`,
+    `  font: 900 ${SIZES[size].px}px/${LINE} ${FONT};`,
     `  letter-spacing: ${library.spacing};`,
     ...background,
     "  -webkit-background-clip: text;",
